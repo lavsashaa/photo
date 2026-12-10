@@ -1265,6 +1265,7 @@ html.is-telegram .hero {
     z-index: 2;
 }
 
+/* ===== ОСЕНЬ — ЛИСТЬЯ ===== */
 /* Общая частица — контейнер, который движется по диагонали */
 .season-leaf {
     position: absolute;
@@ -1340,4 +1341,213 @@ html.is-telegram .hero {
 /* На мобильных — меньше частиц (управляется через JS) */
 @media (max-width: 600px) {
     .season-leaf { opacity: 0.85; }
+}
+
+/* =====================================================
+   ЗИМА — СНЕЖИНКИ
+   ===================================================== */
+.snowflake {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: snow-fall var(--snow-dur, 10s) linear infinite;
+    animation-delay: var(--snow-delay, 0s);
+}
+
+.snowflake--1 { background-image: url('../Photos/snow/snow1.svg'); }
+.snowflake--2 { background-image: url('../Photos/snow/snow2.svg'); }
+.snowflake--3 { background-image: url('../Photos/snow/snow3.svg'); }
+
+/*
+   Y — строго равномерно (0%, 5%, 10% ... 100% по Y).
+   X — синусоида: в каждой точке значение ≈ sin(t * 2π + phase) * sway.
+   Поскольку timing-function = linear, между точками X идёт по прямой,
+   но точек много (21), поэтому волна выглядит гладкой.
+*/
+@keyframes snow-fall {
+    0% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0),
+                       calc(var(--snow-y, 200px) * 0)
+                   )
+                   rotate(0deg)
+                   scale(var(--snow-scale, 1));
+        opacity: 0;
+    }
+    5% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.31),
+                       calc(var(--snow-y, 200px) * 0.05)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.05))
+                   scale(var(--snow-scale, 1));
+        opacity: var(--snow-opacity, 0.8);
+    }
+    10% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.59),
+                       calc(var(--snow-y, 200px) * 0.10)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.10))
+                   scale(var(--snow-scale, 1));
+    }
+    15% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.81),
+                       calc(var(--snow-y, 200px) * 0.15)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.15))
+                   scale(var(--snow-scale, 1));
+    }
+    20% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.95),
+                       calc(var(--snow-y, 200px) * 0.20)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.20))
+                   scale(var(--snow-scale, 1));
+    }
+    25% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 1.00),
+                       calc(var(--snow-y, 200px) * 0.25)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.25))
+                   scale(var(--snow-scale, 1));
+    }
+    30% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.95),
+                       calc(var(--snow-y, 200px) * 0.30)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.30))
+                   scale(var(--snow-scale, 1));
+    }
+    35% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.81),
+                       calc(var(--snow-y, 200px) * 0.35)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.35))
+                   scale(var(--snow-scale, 1));
+    }
+    40% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.59),
+                       calc(var(--snow-y, 200px) * 0.40)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.40))
+                   scale(var(--snow-scale, 1));
+    }
+    45% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0.31),
+                       calc(var(--snow-y, 200px) * 0.45)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.45))
+                   scale(var(--snow-scale, 1));
+    }
+    50% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0),
+                       calc(var(--snow-y, 200px) * 0.50)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.50))
+                   scale(var(--snow-scale, 1));
+    }
+    55% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.31),
+                       calc(var(--snow-y, 200px) * 0.55)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.55))
+                   scale(var(--snow-scale, 1));
+    }
+    60% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.59),
+                       calc(var(--snow-y, 200px) * 0.60)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.60))
+                   scale(var(--snow-scale, 1));
+    }
+    65% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.81),
+                       calc(var(--snow-y, 200px) * 0.65)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.65))
+                   scale(var(--snow-scale, 1));
+    }
+    70% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.95),
+                       calc(var(--snow-y, 200px) * 0.70)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.70))
+                   scale(var(--snow-scale, 1));
+    }
+    75% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -1.00),
+                       calc(var(--snow-y, 200px) * 0.75)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.75))
+                   scale(var(--snow-scale, 1));
+    }
+    80% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.95),
+                       calc(var(--snow-y, 200px) * 0.80)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.80))
+                   scale(var(--snow-scale, 1));
+    }
+    85% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.81),
+                       calc(var(--snow-y, 200px) * 0.85)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.85))
+                   scale(var(--snow-scale, 1));
+    }
+    90% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.59),
+                       calc(var(--snow-y, 200px) * 0.90)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.90))
+                   scale(var(--snow-scale, 1));
+        opacity: var(--snow-opacity, 0.8);
+    }
+    95% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * -0.31),
+                       calc(var(--snow-y, 200px) * 0.95)
+                   )
+                   rotate(calc(var(--snow-spin-amt, 100deg) * 0.95))
+                   scale(var(--snow-scale, 1));
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(
+                       calc(var(--snow-sway, 10px) * 0),
+                       calc(var(--snow-y, 200px) * 1)
+                   )
+                   rotate(var(--snow-spin-amt, 100deg))
+                   scale(var(--snow-scale, 1));
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake { display: none; }
 }
